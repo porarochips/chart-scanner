@@ -1,0 +1,7 @@
+flask
+gunicorn
+opencv-python-headless
+numpy
+pillow
+pydantic
+google-genai

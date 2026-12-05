@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screenshot Pattern Scanner</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    h1 { font-size: 1.15rem; margin: 0 0 6px; }
+    p { font-size: 0.88rem; color: #94a3b8; margin: 0 0 10px; }
+    label { display: block; font-size: 0.82rem; color: #cbd5e1; margin-top: 10px; margin-bottom: 4px; }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 0.9rem;
+    }
+    input[type="text"] {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 9px;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #preview {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      background: #090d16;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; }
+    .muted { font-size: 0.78rem; color: #94a3b8; margin-top: 6px; }
+    .log { border-top: 1px solid #334155; margin-top: 8px; padding-top: 8px; font-size: 0.8rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Chart Screenshot Scanner</h1>
+      <p>Upload a screenshot to scan against your full <code>patterns.json</code> catalog.</p>
+
+      <label for="symbol">Symbol & Timeframe</label>
+      <input id="symbol" type="text" placeholder="e.g., Boom 1000 M5 or XAU/USD H1" />
+
+      <label for="screenshot">Select Screenshot</label>
+      <input id="screenshot" type="file" accept="image/*" />
+
+      <img id="preview" alt="Screenshot preview" />
+      <button id="scanBtn" type="button">Scan Chart</button>
+    </div>
+
+    <div class="card">
+      <div class="badge" id="patternBadge">Ready</div>
+      <div id="notesBox">Pick a screenshot and tap Scan Chart.</div>
+      <div class="sub" id="invalidationBox"></div>
+      <div class="sub" id="runnersBox"></div>
+      <div class="muted" id="metaBox"></div>
+      <div id="logBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("screenshot");
+    const preview = document.getElementById("preview");
+    const scanBtn = document.getElementById("scanBtn");
+    const symbolInput = document.getElementById("symbol");
+    const patternBadge = document.getElementById("patternBadge");
+    const notesBox = document.getElementById("notesBox");
+    const invalidationBox = document.getElementById("invalidationBox");
+    const runnersBox = document.getElementById("runnersBox");
+    const metaBox = document.getElementById("metaBox");
+    const logBox = document.getElementById("logBox");
+
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files?.[0];
+      if (!f) return;
+      preview.src = URL.createObjectURL(f);
+      preview.style.display = "block";
+    });
+
+    scanBtn.addEventListener("click", async () => {
+      const f = fileInput.files?.[0];
+      if (!f) {
+        patternBadge.textContent = "No File";
+        notesBox.textContent = "Choose a screenshot first.";
+        return;
+      }
+
+      scanBtn.disabled = true;
+      patternBadge.textContent = "Scanning...";
+
+      const formData = new FormData();
+      formData.append("screenshot", f);
+      formData.append("symbol", symbolInput.value);
+
+      try {
+        const res = await fetch("/api/scan", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Scan failed");
+
+        const r = data.result;
+        patternBadge.textContent = `${r.primary_pattern} (${r.confidence})`;
+        notesBox.textContent = r.structure_notes;
+        invalidationBox.textContent = `Invalidation: ${r.invalidation_level}`;
+
+        if (r.runner_ups && r.runner_ups.length > 0) {
+          const list = r.runner_ups.map((u) => `${u.name} [${u.confidence}]`).join(", ");
+          runnersBox.textContent = `Other possibilities: ${list}`;
+        } else {
+          runnersBox.textContent = "";
+        }
+
+        metaBox.textContent =
+          `Catalog size: ${data.pattern_count} · Trend hint: ${data.cv_metrics.trend_hint}`;
+
+        const row = document.createElement("div");
+        row.className = "log";
+        row.textContent = `${new Date().toLocaleTimeString()} · ${data.symbol} → ${r.primary_pattern}`;
+        logBox.prepend(row);
+      } catch (err) {
+        patternBadge.textContent = "Error";
+        notesBox.textContent = err.message;
+      } finally {
+        scanBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

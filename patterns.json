@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Head and Shoulders",
+    "category": "Reversal Chart Pattern",
+    "rule": "Three peaks above a common support neckline with a higher middle head between two lower shoulders after an uptrend; invalidation above the right shoulder or head high."
+  },
+  {
+    "name": "Inverse Head and Shoulders",
+    "category": "Reversal Chart Pattern",
+    "rule": "Three troughs above a resistance neckline with a lower middle head between two shallower shoulders after a downtrend; invalidation below the lower shoulder or head low."
+  },
+  {
+    "name": "Double Top",
+    "category": "Reversal Chart Pattern",
+    "rule": "M-shaped structure after an uptrend with two comparable resistance highs separated by a pullback trough; invalidation above the higher peak."
+  },
+  {
+    "name": "Double Bottom",
+    "category": "Reversal Chart Pattern",
+    "rule": "W-shaped structure after a downtrend with two comparable support lows separated by a bounce peak; invalidation below the lower trough."
+  },
+  {
+    "name": "Triple Top",
+    "category": "Reversal Chart Pattern",
+    "rule": "Three swing highs near a common resistance ceiling with intervening troughs; invalidation above the highest peak."
+  },
+  {
+    "name": "Triple Bottom",
+    "category": "Reversal Chart Pattern",
+    "rule": "Three swing lows near a common support floor with intervening peaks; invalidation below the lowest trough."
+  },
+  {
+    "name": "Rounding Top (Saucer)",
+    "category": "Reversal Chart Pattern",
+    "rule": "Gradual inverted-bowl curve shifting momentum from bullish to bearish; invalidation above the rounded top."
+  },
+  {
+    "name": "Rounding Bottom (Saucer)",
+    "category": "Reversal Chart Pattern",
+    "rule": "Gradual U-shaped arc shifting momentum from bearish to bullish; invalidation below the rounded bottom."
+  },
+  {
+    "name": "Bull Flag",
+    "category": "Continuation Chart Pattern",
+    "rule": "Sharp upward impulse flagpole followed by a tight downward-sloping consolidation channel; invalidation below the flag support line."
+  },
+  {
+    "name": "Bear Flag",
+    "category": "Continuation Chart Pattern",
+    "rule": "Sharp downward impulse flagpole followed by a tight upward-sloping consolidation channel; invalidation above the flag resistance line."
+  },
+  {
+    "name": "Pennant",
+    "category": "Continuation Chart Pattern",
+    "rule": "Strong directional thrust followed by a compact symmetrical triangle of converging trendlines; invalidation beyond the opposite pennant boundary."
+  },
+  {
+    "name": "Cup and Handle",
+    "category": "Continuation Chart Pattern",
+    "rule": "Rounded U-shaped cup after an advance followed by a shallower pullback handle near the rim; invalidation below the handle low."
+  },
+  {
+    "name": "Ascending Triangle",
+    "category": "Continuation Chart Pattern",
+    "rule": "Horizontal resistance across swing highs paired with an upward-sloping support line across higher lows; invalidation below the rising trendline."
+  },
+  {
+    "name": "Descending Triangle",
+    "category": "Continuation Chart Pattern",
+    "rule": "Horizontal support across swing lows paired with a downward-sloping resistance line across lower highs; invalidation above the falling trendline."
+  },
+  {
+    "name": "Symmetrical Triangle",
+    "category": "Bilateral Chart Pattern",
+    "rule": "Converging trendlines formed by lower highs and higher lows coiling before a breakout; invalidation on a decisive break outside the opposite trendline."
+  },
+  {
+    "name": "Rising Wedge",
+    "category": "Bilateral Chart Pattern",
+    "rule": "Two upward-sloping converging trendlines (often steeper lower support), frequently signaling bearish breakdown after a rise; invalidation above the upper wedge line."
+  },
+  {
+    "name": "Falling Wedge",
+    "category": "Bilateral Chart Pattern",
+    "rule": "Two downward-sloping converging trendlines (often steeper upper resistance), commonly preceding a bullish breakout; invalidation below the lower wedge line."
+  },
+  {
+    "name": "Broadening Formation (Megaphone)",
+    "category": "Expanding Chart Pattern",
+    "rule": "Diverging trendlines expanding outward with higher highs and lower lows showing rising volatility; invalidation on a clear trendline failure/re-entry."
+  },
+  {
+    "name": "Rectangle (Trading Range)",
+    "category": "Bilateral Chart Pattern",
+    "rule": "Horizontal consolidation bounded by parallel support and resistance levels; invalidation inside the range if a breakout fails back into the box."
+  },
+  {
+    "name": "Doji",
+    "category": "Single-Candle Pattern",
+    "rule": "Open and close nearly equal creating a tiny body with wicks showing balance or indecision; invalidation beyond the doji high/low extreme."
+  },
+  {
+    "name": "Dragonfly Doji",
+    "category": "Single-Candle Pattern",
+    "rule": "Open and close near the high with a long lower wick; invalidation below the lower wick low."
+  },
+  {
+    "name": "Gravestone Doji",
+    "category": "Single-Candle Pattern",
+    "rule": "Open and close near the low with a long upper wick; invalidation above the upper wick high."
+  },
+  {
+    "name": "Hammer",
+    "category": "Single-Candle Pattern",
+    "rule": "Small body near the top of the range with a long lower wick (roughly 2x+ body) after a decline; invalidation below the lower wick."
+  },
+  {
+    "name": "Hanging Man",
+    "category": "Single-Candle Pattern",
+    "rule": "Small body near the top of the range with a long lower wick (roughly 2x+ body) after a rally; invalidation above the candle high."
+  },
+  {
+    "name": "Inverted Hammer",
+    "category": "Single-Candle Pattern",
+    "rule": "Small body near the bottom of the range with a long upper wick (roughly 2x+ body) after a drop; invalidation below the candle low."
+  },
+  {
+    "name": "Shooting Star",
+    "category": "Single-Candle Pattern",
+    "rule": "Small body near the bottom of the range with a long upper wick (roughly 2x+ body) after an advance; invalidation above the upper wick."
+  },
+  {
+    "name": "Bullish Engulfing",
+    "category": "Two-Candle Pattern",
+    "rule": "Bullish candle body completely engulfs the prior bearish candle body after a downtrend; invalidation below the engulfing pair low."
+  },
+  {
+    "name": "Bearish Engulfing",
+    "category": "Two-Candle Pattern",
+    "rule": "Bearish candle body completely engulfs the prior bullish candle body after an uptrend; invalidation above the engulfing pair high."
+  },
+  {
+    "name": "Harami (Bullish & Bearish)",
+    "category": "Two-Candle Pattern",
+    "rule": "Smaller candle body contained within the prior larger candle body, signaling slowing momentum; invalidation beyond the outer candle extreme."
+  },
+  {
+    "name": "Piercing Line",
+    "category": "Two-Candle Pattern",
+    "rule": "Bullish candle after a bearish candle that opens lower and closes above the first candle's body midpoint; invalidation below the bullish candle low."
+  },
+  {
+    "name": "Dark Cloud Cover",
+    "category": "Two-Candle Pattern",
+    "rule": "Bearish candle after a bullish candle that opens higher and closes below the first candle's body midpoint; invalidation above the bearish candle high."
+  },
+  {
+    "name": "Tweezer Tops & Tweezer Bottoms",
+    "category": "Two-Candle Pattern",
+    "rule": "Two adjacent candles sharing nearly identical highs (top) or lows (bottom) at a boundary; invalidation beyond the shared extreme."
+  },
+  {
+    "name": "Morning Star",
+    "category": "Three-Candle Pattern",
+    "rule": "Bearish candle, small hesitation candle/doji, and bullish candle moving back up at a bottom; invalidation below the middle star low."
+  },
+  {
+    "name": "Evening Star",
+    "category": "Three-Candle Pattern",
+    "rule": "Bullish candle, small hesitation candle/doji, and bearish candle moving lower at a top; invalidation above the middle star high."
+  },
+  {
+    "name": "Three White Soldiers",
+    "category": "Three-Candle Pattern",
+    "rule": "Three consecutive strong bullish candles with small wicks stepping higher after a drop; invalidation below the first soldier's low."
+  },
+  {
+    "name": "Three Black Crows",
+    "category": "Three-Candle Pattern",
+    "rule": "Three consecutive strong bearish candles with small wicks stepping lower after a rise; invalidation above the first crow's high."
+  },
+  {
+    "name": "Rising Three Methods",
+    "category": "Multi-Candle Continuation Pattern",
+    "rule": "Long bullish candle, three small counter-trend candles staying inside its range, and another strong bullish candle continuing higher; invalidation below the base candle low."
+  },
+  {
+    "name": "Falling Three Methods",
+    "category": "Multi-Candle Continuation Pattern",
+    "rule": "Long bearish candle, three small counter-trend candles staying inside its range, and another strong bearish candle continuing lower; invalidation above the base candle high."
+  },
+  {
+    "name": "Harmonic Patterns (ABCD, Gartley, Bat, Butterfly, Crab, Shark)",
+    "category": "Harmonic & Specialized",
+    "rule": "Multi-leg swing structures matching Fibonacci retracement/extension ratios at a potential reversal zone; invalidation beyond the pattern's X or D point."
+  },
+  {
+    "name": "Gaps (Breakaway, Runaway, Exhaustion)",
+    "category": "Harmonic & Specialized",
+    "rule": "Unfilled price space between candles where price opens beyond the prior period's high or low; invalidation depends on whether the gap holds as support/resistance or fills."
+  }
+]
