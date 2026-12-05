@@ -1,5 +1,5 @@
 flask
-gunicorn
+gunicorn app:app --workers 1 --threads 2 --timeout 90
 opencv-python-headless
 numpy
 pillow
